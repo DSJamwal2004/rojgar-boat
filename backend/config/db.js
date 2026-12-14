@@ -1,20 +1,11 @@
-// backend/config/db.js
 const mongoose = require("mongoose");
 
-const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URL);
-    console.log("MongoDB connected successfully ✔");
-
-    // ⭐ ADD THESE LINES
-    console.log("Connected DB Name:", mongoose.connection.name);
-    console.log("Connected Host:", mongoose.connection.host);
-
-  } catch (err) {
-    console.error("MongoDB connection error ❌", err);
-  }
-};
+async function connectDB(url) {
+  mongoose.set("strictQuery", true);
+  await mongoose.connect(url);
+  // Do not log the host: it may reveal infrastructure details.
+  console.log(`MongoDB connected (db: ${mongoose.connection.name})`);
+  return mongoose.connection;
+}
 
 module.exports = connectDB;
-
-

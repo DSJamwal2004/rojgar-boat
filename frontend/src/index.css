@@ -2,311 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========================================
-   OCEAN THEME STYLES FOR HOMEPAGE
-   ======================================== */
-
-/* Ocean Page Container */
-.ocean-page {
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-}
-
-.ocean-background {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-}
-
-.sky-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, #7dd3fc, #bae6fd, #93c5fd);
-}
-
-.waves-container {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-}
-
-/* Sun Illumination Overlay */
-.sun-light-overlay {
-  position: absolute;
-  top: 120px;
-  left: 0;
-  right: 0;
-  height: 400px;
-  background: radial-gradient(ellipse at 5% 10%, 
-    rgba(253, 224, 71, 0.15) 0%,
-    rgba(253, 184, 19, 0.1) 20%,
-    rgba(252, 211, 77, 0.05) 40%,
-    transparent 70%);
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* Rotating Sun positioned below Navbar boat icon */
-.sun-homepage {
-  position: absolute;
-  top: 75px;
-  left: 35px;
-  z-index: 5;
-}
-
-@keyframes rotate-sun {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes pulse-rays {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
+/* ==========================================================
+   ROJGAR Boat — base styles
+   ========================================================== */
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body {
+    @apply bg-sand-50 text-ink-900 font-body antialiased;
+    font-size: 17px; /* slightly larger default for readability */
+    line-height: 1.55;
   }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.15);
+  h1, h2, h3, h4 { @apply font-display text-ink-900; line-height: 1.15; }
+  :focus-visible { outline: 3px solid #fdb813; outline-offset: 2px; border-radius: 10px; }
+  ::selection { background: #ffe78a; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+
+  /* Buttons — min 48px tall for comfortable tapping */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 font-display font-semibold text-[1.05rem] min-h-[48px]
+         transition duration-200 ease-out select-none disabled:opacity-50 disabled:cursor-not-allowed active:scale-[.97]; }
+  .btn-primary { @apply btn bg-coral-500 text-white shadow-glow hover:bg-coral-600 hover:-translate-y-0.5; }
+  .btn-worker { @apply btn bg-ocean-500 text-white hover:bg-ocean-600 hover:-translate-y-0.5 shadow-[0_10px_30px_-12px_rgba(14,165,233,.7)]; }
+  .btn-customer { @apply btn bg-sea-500 text-white hover:bg-sea-600 hover:-translate-y-0.5 shadow-[0_10px_30px_-12px_rgba(16,185,129,.7)]; }
+  .btn-ghost { @apply btn bg-white text-ink-900 border-2 border-ink-900/10 hover:border-ink-900/25 hover:bg-sand-100; }
+  .btn-soft { @apply btn bg-ocean-50 text-ocean-800 hover:bg-ocean-100; }
+  .btn-danger { @apply btn bg-white text-coral-700 border-2 border-coral-200 hover:bg-coral-50; }
+  .btn-sm { @apply min-h-[40px] px-4 text-base rounded-xl; }
+
+  .card { @apply bg-white rounded-3xl shadow-card border border-ink-900/5; }
+  .card-hover { @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium; }
+
+  .label { @apply block font-display font-semibold text-ink-800 mb-1.5 text-[1.02rem]; }
+  .hint { @apply text-sm text-ink-600 mt-1; }
+  .input {
+    @apply w-full rounded-2xl border-2 border-ink-900/10 bg-white px-4 min-h-[52px] text-[1.05rem] text-ink-900 placeholder:text-ink-500/70
+           transition focus:border-ocean-400 focus:outline-none focus:ring-4 focus:ring-ocean-100;
+  }
+  textarea.input { @apply py-3; }
+  .input-error { @apply border-coral-400 focus:border-coral-500 focus:ring-coral-100; }
+
+  .skeleton {
+    background: linear-gradient(90deg, #f1f5f9 0px, #e2e8f0 120px, #f1f5f9 240px);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-xl;
   }
 }
 
-@keyframes sun-glow {
-  0%, 100% {
-    filter: drop-shadow(0 0 20px rgba(253, 184, 19, 0.6))
-            drop-shadow(0 0 40px rgba(253, 184, 19, 0.4))
-            drop-shadow(0 0 60px rgba(253, 224, 71, 0.3));
+/* Sky used behind the hero (from the original ocean theme) */
+.sky {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(253, 224, 71, .35), transparent 45%),
+    linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #e0f4ff 100%);
+}
+.cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .85; }
+.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 999px; }
+.cloud::before { width: 55%; height: 140%; top: -60%; left: 14%; }
+.cloud::after { width: 42%; height: 110%; top: -40%; right: 12%; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
   }
-  50% {
-    filter: drop-shadow(0 0 30px rgba(253, 184, 19, 0.8))
-            drop-shadow(0 0 60px rgba(253, 184, 19, 0.6))
-            drop-shadow(0 0 90px rgba(253, 224, 71, 0.4));
-  }
+  .reveal { opacity: 1; transform: none; }
 }
-
-.rotating-sun {
-  animation: rotate-sun 20s linear infinite, sun-glow 4s ease-in-out infinite;
-}
-
-.sun-rays {
-  animation: pulse-rays 3s ease-in-out infinite;
-  transform-origin: center;
-}
-
-/* Wave Animations */
-@keyframes wave {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-25%); }
-}
-
-@keyframes wave2 {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-15%); }
-}
-
-@keyframes wave3 {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-35%); }
-}
-
-.wave-animation {
-  animation: wave 7s ease-in-out infinite;
-}
-
-.wave-animation-2 {
-  animation: wave2 9s ease-in-out infinite;
-}
-
-.wave-animation-3 {
-  animation: wave3 11s ease-in-out infinite;
-}
-
-/* Boat Animation */
-@keyframes float {
-  0%, 100% { 
-    transform: translateY(0px) translateX(0px); 
-  }
-  25% { 
-    transform: translateY(-10px) translateX(20px); 
-  }
-  50% { 
-    transform: translateY(-5px) translateX(40px); 
-  }
-  75% { 
-    transform: translateY(-15px) translateX(60px); 
-  }
-}
-
-@keyframes drift {
-  0% { left: -100px; }
-  100% { left: calc(100% + 100px); }
-}
-
-.boat-container {
-  position: absolute;
-  bottom: 180px;
-  left: -100px;
-  animation: drift 25s linear infinite;
-  z-index: 10;
-}
-
-.boat {
-  animation: float 4s ease-in-out infinite;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-}
-
-/* Cloud Animations */
-.cloud {
-  position: absolute;
-  background: white;
-  border-radius: 100px;
-  opacity: 0.7;
-}
-
-.cloud::before,
-.cloud::after {
-  content: '';
-  position: absolute;
-  background: white;
-  border-radius: 100px;
-}
-
-.cloud-1 {
-  width: 80px;
-  height: 30px;
-  top: 50px;
-  left: -100px;
-  animation: drift 30s linear infinite;
-}
-
-.cloud-1::before {
-  width: 50px;
-  height: 40px;
-  top: -20px;
-  left: 10px;
-}
-
-.cloud-1::after {
-  width: 40px;
-  height: 30px;
-  top: -15px;
-  right: 10px;
-}
-
-.cloud-2 {
-  width: 100px;
-  height: 35px;
-  top: 100px;
-  left: -150px;
-  animation: drift 40s linear infinite;
-  animation-delay: -10s;
-}
-
-.cloud-2::before {
-  width: 60px;
-  height: 45px;
-  top: -22px;
-  left: 15px;
-}
-
-.cloud-2::after {
-  width: 45px;
-  height: 35px;
-  top: -18px;
-  right: 15px;
-}
-
-.cloud-3 {
-  width: 70px;
-  height: 28px;
-  top: 150px;
-  left: -120px;
-  animation: drift 35s linear infinite;
-  animation-delay: -20s;
-}
-
-.cloud-3::before {
-  width: 45px;
-  height: 38px;
-  top: -18px;
-  left: 12px;
-}
-
-.cloud-3::after {
-  width: 35px;
-  height: 28px;
-  top: -14px;
-  right: 12px;
-}
-
-/* Icon Animation */
-@keyframes bounce-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.icon-bounce {
-  animation: bounce-slow 2s ease-in-out infinite;
-}
-
-.content-wrapper {
-  position: relative;
-  z-index: 1;
-}
-
-/* ========================================
-   BOAT LOADER (REUSES HOMEPAGE BOAT)
-   ======================================== */
-
-/* Wrapper to scale loader boat */
-.boat-loader-wrapper {
-  position: relative;
-  transform: scale(0.65); /* bigger, readable */
-}
-
-/* Disable horizontal drift ONLY for loader */
-.boat-loader-wrapper .boat-container {
-  position: static;
-  animation: none;
-}
-
-/* Reuse EXACT homepage float animation */
-.boat-loader-wrapper .boat {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* ===== Curved Loader Wave ===== */
-.loader-wave {
-  width: 150px;
-  height: 26px;
-  margin: 6px auto 0;
-}
-
-.loader-wave svg {
-  width: 100%;
-  height: 100%;
-}
-
-@keyframes loader-wave-drift {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-40px);
-  }
-}
-
-.loader-wave path {
-  animation: loader-wave-drift 3s linear infinite;
-}
-
-
-
-
-
-
-
-
-
-

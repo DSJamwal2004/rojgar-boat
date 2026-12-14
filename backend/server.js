@@ -1,57 +1,19 @@
-// backend/server.js
-const express = require("express");
-const cors = require("cors");
+// Entry point: load config, connect to MongoDB, start HTTP server.
+require("dotenv").config({ path: process.env.DOTENV_PATH || undefined });
+const { config, assertConfig } = require("./config/env");
 const connectDB = require("./config/db");
-require("dotenv").config();
+const { createApp } = require("./app");
 
-const app = express();
+async function main() {
+  assertConfig();
+  await connectDB(config.mongoUrl);
+  const app = createApp();
+  app.listen(config.port, () => {
+    console.log(`ROJGAR Boat API listening on http://localhost:${config.port}`);
+  });
+}
 
-/* ============================
-   ✅ CORS (FINAL & SAFE)
-   ============================ */
-app.use(
-  cors({
-    origin: [
-      "http://localhost:3000",
-      "https://rojgar-boat.vercel.app",
-    ],
-    credentials: true,
-  })
-);
-
-/* ============================
-   MIDDLEWARE
-   ============================ */
-app.use(express.json());
-
-/* ============================
-   DATABASE
-   ============================ */
-connectDB();
-
-/* ============================
-   TEST ROUTE
-   ============================ */
-app.get("/", (req, res) => {
-  res.send("Backend running ✔");
+main().catch((err) => {
+  console.error(err.message || err);
+  process.exit(1);
 });
-
-/* ============================
-   ROUTES
-   ============================ */
-app.use("/api/workers", require("./routes/workerRoutes"));
-app.use("/api/employers", require("./routes/employerRoutes"));
-app.use("/api/jobs", require("./routes/jobRoutes"));
-app.use("/api/auth", require("./routes/authRoutes"));
-app.use("/api/applications", require("./routes/applicationRoutes"));
-
-/* ============================
-   SERVER
-   ============================ */
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
-
-
-
