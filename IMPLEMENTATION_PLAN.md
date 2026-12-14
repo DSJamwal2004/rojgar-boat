@@ -13,7 +13,7 @@ Sequence: ANALYSE → PLAN → IMPLEMENT LOCALLY → TEST → LOCALHOST → OWNE
 
 ## Work breakdown
 
-Status as of 2026-12-14. ✅ done and verified (tests and/or browser) · ⚠️ done with limits noted · ⏳ not done.
+Status as of 2026-12-14 (released). ✅ done and verified (tests and/or browser) · ⚠️ done with limits noted · ⏳ not done.
 
 | # | Work | Status | Evidence / notes |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Status as of 2026-12-14. ✅ done and verified (tests and/or browser) · ⚠️ 
 | 9 | Frontend rebuild on the ocean identity, onboarding, dashboards, request detail, chat, EN/हिन्दी | ✅ | Browser walkthrough desktop + mobile; some secondary text English-only |
 | 10 | Tests: backend Jest + Supertest, frontend RTL, manual browser walkthrough | ⚠️ | 51 + 5 passing; no automated E2E suite |
 | 11 | Docs: README, architecture, decisions, test report, deployment, `.env.example`, status | ✅ | This set of files |
-| 12 | GitHub push | ⏳ | **Waiting for the owner's explicit permission** |
+| 12 | GitHub push, merge and production release | ✅ | PR #1 merged and deployed 2026-12-14 with owner approval; live checks passed |
 
 ## Deferred (needs a decision or budget)
 - SMS OTP for sign-up/reset (paid provider) · identity verification (paid) · payments/escrow
