@@ -1,7 +1,7 @@
 # Deployment
 
-> Nothing in this repository deploys automatically from this work. Pushing to GitHub may
-> trigger your existing Vercel/Render auto-deploys — push only when you intend to release.
+> Production: https://rojgar-boat.vercel.app (Vercel) with the API on Render and data on
+> MongoDB Atlas. Merging to `main` redeploys both automatically — merge only when you intend to release.
 
 ## 1. Local development (no cloud services, no cost)
 
@@ -37,7 +37,8 @@ Environment variables (see `backend/.env.example`):
 - Optional: `CLOUDINARY_*` for photo hosting. Without it, photos go to `backend/uploads`,
   which is **not persistent** on Render's free tier — configure Cloudinary for production.
 
-Health check path: `/api/health`.
+Health check path: `/api/health` (expects `{"ok":true,"db":"connected"}`).
+Render's free plan sleeps when idle; the first request after a pause can take up to a minute.
 
 ## 3. Frontend (e.g. Vercel)
 
@@ -77,6 +78,12 @@ and applications to responses, worker city/services are filled from old fields, 
 deleted. **It has not been run in this session** (there is no legacy data locally). Try it first
 on a restored copy of the backup, never straight on production. Running it is the owner's decision.
 
+### Atlas free tier pauses
+
+Free (M0) clusters are paused after a long period without connections. While paused, the
+connection string stops resolving (`querySrv ENOTFOUND …`) and the live site cannot reach its
+data. Fix: Atlas → Database → **Resume**. This happened once, before the 2026-12-14 release.
+
 ## 5. Release checklist
 
 - [ ] `cd backend && npm test` passes
@@ -85,3 +92,8 @@ on a restored copy of the backup, never straight on production. Running it is th
 - [ ] Database backup taken
 - [ ] Cloudinary configured (or accept non-persistent uploads)
 - [ ] After deploy: `/api/health` returns ok; log in as a real account; post and cancel a test request
+
+## 6. Release history
+
+- **2026-12-14:** first release of the rebuild (PR #1). Settings updated as in section 2–3, backup
+  taken (`backend/backups/`, kept off GitHub), merged, both hosts redeployed, live checks passed.

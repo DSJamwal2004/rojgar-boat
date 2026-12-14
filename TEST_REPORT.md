@@ -79,6 +79,19 @@ Seeded fictional accounts were used; password for all is in `backend/scripts/see
 Also hardened while testing: the seed script now refuses any non-localhost database
 (previously it only refused Atlas URLs and had an override flag).
 
+## Production smoke test (2026-12-14, after release)
+
+Done by the owner on https://rojgar-boat.vercel.app after PR #1 was merged and deployed:
+
+| Check | Result |
+|---|---|
+| `GET /api/health` on Render | ✅ `ok`, database connected |
+| New home page loads with real counts | ✅ |
+| Search reaches the API (no CORS / URL errors) | ✅ |
+| Log in with a real account | ✅ |
+| Post a job, then cancel it | ✅ |
+| Site on a phone, Hindi toggle | ✅ |
+
 ## Not covered / limits of this testing
 - No automated end-to-end (Playwright/Cypress) suite; the browser walkthrough was manual.
 - Not tested on real low-end Android devices or slow 3G; only viewport emulation.

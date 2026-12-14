@@ -1,12 +1,12 @@
 # Project status
 
-**As of 2026-12-14 · Local only. Nothing has been committed or pushed.**
+**As of 2026-12-14 · Live at https://rojgar-boat.vercel.app**
 
 ## Where things stand
 
 ROJGAR Boat has been rebuilt from a job-board prototype into a **worker ↔ customer local-services
-marketplace**, keeping its ocean / sail-boat identity. All work is in the local working tree;
-the original code is still in git history (`HEAD` = `528c24b`).
+marketplace**, keeping its ocean / sail-boat identity. The rebuild was merged into `main`
+through PR #1 and deployed on 2026-12-14. The original code is still in git history (`528c24b`).
 
 | Area | State |
 |---|---|
@@ -20,16 +20,21 @@ the original code is still in git history (`HEAD` = `528c24b`).
 | Tests | Backend 51/51, frontend 5/5, production build compiles |
 | Docs | Audit, plan, decisions, architecture, risks, test report, deployment, `.env.example` |
 
-## What the owner needs to decide
+## Release log
 
-1. **Push to GitHub.** Nothing has been pushed. Note that a push may auto-deploy through the
-   existing Vercel/Render integrations.
-2. **Production config before deploying:** `JWT_SECRET` must be ≥ 24 characters (the server
-   refuses to start otherwise), `CORS_ORIGINS` must list the frontend origin, and
-   `REACT_APP_API_URL` must be set on the frontend host. See `DEPLOYMENT.md`.
-3. **Legacy data migration.** Back up, then dry-run `migrate:legacy` on a copy. It has not been
-   run in this session.
-4. **Paid services (all off for now):** SMS OTP, identity verification, payments.
+| Date | What happened |
+|---|---|
+| 2026-12-14 | Production settings updated: new `JWT_SECRET` (all users logged out once), `CORS_ORIGINS`, `NODE_ENV`, `REACT_APP_API_URL` |
+| 2026-12-14 | Atlas cluster found **paused** (free-tier inactivity) and resumed; live data backed up (1 customer, 3 workers, 1 job, 1 application) |
+| 2026-12-14 | PR #1 merged; Render and Vercel redeployed; owner checked health, search, login, post + cancel a job, mobile |
+
+## Open decisions
+
+1. **Legacy data migration.** The single old job and application are not shown in the new UI.
+   Migrate with `migrate:legacy` (dry run first) or let users re-post.
+2. **Paid services (all off for now):** SMS OTP, identity verification, payments.
+3. **Atlas free tier pauses after long inactivity**, which takes the site's database offline.
+   Keep the site in use, check the Atlas dashboard occasionally, or move to a paid tier.
 
 ## Known limitations
 
@@ -49,10 +54,11 @@ the original code is still in git history (`HEAD` = `528c24b`).
 - No automated end-to-end tests; no testing on real low-end devices.
 - Old `jobs`/`applications` are not visible in the new UI until migrated.
 
-## Local URLs
+## URLs
 
-- App: http://localhost:3000
-- API: http://localhost:5000 · health: http://localhost:5000/api/health
+- Live app: https://rojgar-boat.vercel.app
+- Local app: http://localhost:3000
+- Local API: http://localhost:5000 · health: http://localhost:5000/api/health
 
 Start: `cd backend && npm run dev:local`, then `cd frontend && npm start`.
 Demo accounts are listed in `README.md` (fictional data, local database only).

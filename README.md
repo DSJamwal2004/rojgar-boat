@@ -9,6 +9,8 @@ agree the details, get it done.
 
 ROJGAR Boat is a meeting place. It does not employ workers, handle payments or verify identity.
 
+**Live:** https://rojgar-boat.vercel.app
+
 ## What it does
 
 **For customers**
@@ -81,8 +83,10 @@ Results and the manual walkthrough are in [TEST_REPORT.md](TEST_REPORT.md).
 
 ## Deploy
 
-See [DEPLOYMENT.md](DEPLOYMENT.md). In short: backend on Render (`npm start`, set `MONGO_URL`,
-`JWT_SECRET` ≥ 24 chars, `CORS_ORIGINS`); frontend on Vercel (set `REACT_APP_API_URL`).
+Production runs on **Vercel** (frontend) + **Render** (backend) + **MongoDB Atlas**, and
+redeploys automatically when `main` changes. See [DEPLOYMENT.md](DEPLOYMENT.md). In short:
+backend on Render (`npm start`, set `MONGO_URL`, `JWT_SECRET` ≥ 24 chars, `CORS_ORIGINS`);
+frontend on Vercel (set `REACT_APP_API_URL`).
 Templates: [backend/.env.example](backend/.env.example), [frontend/.env.example](frontend/.env.example).
 
 ## Project documents
