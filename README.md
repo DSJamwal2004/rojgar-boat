@@ -1,256 +1,106 @@
-🚤 ROJGAR-Boat
+# ⛵ ROJGAR Boat
+
+**Find local workers. Find work near you.**
+
+ROJGAR Boat connects people who need work done (households, shops, small businesses) with
+local workers: plumbers, electricians, carpenters, painters, masons, cleaners, cooks, drivers,
+movers, helpers and more. No resumes, no job interviews. Describe the work, find someone nearby,
+agree the details, get it done.
+
+ROJGAR Boat is a meeting place. It does not employ workers, handle payments or verify identity.
+
+## What it does
+
+**For customers**
+- Browse and search workers **without an account**, by service, area / city / PIN, distance,
+  availability and budget
+- See **why** each worker is suggested (distance, availability, skills, price, reviews)
+- Send a **direct request** to a worker, or **post a job** for nearby workers to respond to
+- Describe the job in your own words (English, Hindi or Hinglish, typed or spoken). The
+  assistant fills the form, and you check every field before posting
+- Chat, confirm a worker (phone numbers are shared only then), mark complete, leave a review
+
+**For workers**
+- Free profile in 3 quick steps: no resume, no GPS required
+- Set availability (available / busy / not taking work), charges, skills, work photos
+- Get invited, or respond to jobs posted near you, then accept, start and finish
+- Reviews come only from customers who completed a job with you. New workers get a fair
+  chance in rankings
+
+**Trust & safety**
+- Phone numbers and exact locations are never public
+- Report a user or a job; raise a dispute on a job; admins review a queue and can suspend accounts
+- No fake ratings or badges: ratings are calculated from real completed-job reviews only
+
+## Tech
+
+React 19 (Create React App) · Tailwind CSS · Express 5 · MongoDB / Mongoose 9 · JWT ·
+Jest + Supertest + mongodb-memory-server. See [ARCHITECTURE_OVERVIEW.md](ARCHITECTURE_OVERVIEW.md).
+
+## Run it locally
+
+Needs Node.js 20+. Nothing else: no MongoDB install, no cloud accounts.
+
+```bash
+# Terminal 1 — API on http://localhost:5000
+cd backend
+npm install
+npm run dev:local
+
+# Terminal 2 — app on http://localhost:3000
+cd frontend
+npm install
+npm start
+```
+
+`npm run dev:local` starts a private MongoDB on this machine (data in `backend/.localdb/`) and
+fills it with **fictional** demo data the first time. It does not use `backend/.env`'s database,
+and it does not upload to Cloudinary. The first run downloads a MongoDB server binary (several hundred MB, cached in `backend/node_modules/.cache`).
+
+### Demo accounts (local only, fictional)
+
+Password for every demo account: `demo1234`
+
+| Role | Mobile | Who |
+|---|---|---|
+| Customer | 9000000001 | Asha Verma, Pune: has open and completed requests |
+| Customer | 9000000002 | Green Leaf Cafe, Delhi |
+| Customer | 9000000003 | Rakesh Builders, Jaipur |
+| Admin (customer login) | 9000000009 | Opens `/admin` |
+| Worker | 9100000001 | Ramesh Kumar, plumber, Pune: has a pending invite |
+| Workers | 9100000002 – 9100000025 | 24 more workers across services and cities |
+
+## Tests
+
+```bash
+cd backend  && npm test                                   # 51 tests
+cd frontend && CI=true npx react-scripts test --watchAll=false   # 5 tests
+```
+
+Results and the manual walkthrough are in [TEST_REPORT.md](TEST_REPORT.md).
+
+## Deploy
+
+See [DEPLOYMENT.md](DEPLOYMENT.md). In short: backend on Render (`npm start`, set `MONGO_URL`,
+`JWT_SECRET` ≥ 24 chars, `CORS_ORIGINS`); frontend on Vercel (set `REACT_APP_API_URL`).
+Templates: [backend/.env.example](backend/.env.example), [frontend/.env.example](frontend/.env.example).
+
+## Project documents
+
+| Document | What it covers |
+|---|---|
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Where things stand, decisions needed, known limitations |
+| [PROJECT_AUDIT.md](PROJECT_AUDIT.md) | Audit of the original code (Critical → Low findings) |
+| [PRODUCT_GAP_ANALYSIS.md](PRODUCT_GAP_ANALYSIS.md) | Product gaps vs. a local-services marketplace |
+| [UI_UX_AUDIT.md](UI_UX_AUDIT.md) | UI/UX and accessibility review |
+| [DATABASE_AUDIT.md](DATABASE_AUDIT.md) | Data model review |
+| [RISK_REGISTER.md](RISK_REGISTER.md) | Risks and mitigations |
+| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Plan and per-item status |
+| [ARCHITECTURE_OVERVIEW.md](ARCHITECTURE_OVERVIEW.md) | How the system fits together |
+| [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md) | Why it is built this way |
+| [TEST_REPORT.md](TEST_REPORT.md) | Automated and manual test results |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Local, Render, Vercel, data migration |
 
-ROJGAR-Boat is a full-stack community service platform designed to connect local workers (sweepers, helpers, electricians, shop assistants, etc.) with nearby employers using GPS-based matching and AI-driven job recommendations.
+## License
 
-The platform focuses on employment accessibility, local hiring, and smart job discovery for semi-skilled and unskilled workers.
-
-🌐 Live Demo
-
-Frontend (Vercel):
-👉 https://rojgar-boat.vercel.app
-
-    ⚠️ Note: The backend is hosted on Render (free tier).
-    If the app hasn’t been used for some time, the first request may take 10–30 seconds while the backend wakes up.
-    This is normal behavior for free hosting.
-
-✨ Core Features
-
-👷 Worker Features
-
-   Secure worker registration & login (JWT)
-
-   Create and update worker profile
-
-   Upload profile photo
-
-   Apply for jobs
-
-   Track applications (Pending / Accepted / Rejected)
-
-   AI-recommended jobs based on skills & experience
-
-   GPS-based nearby jobs
-
-   Sort jobs by:
-
-      - Newest
-
-      - Salary
-
-      - AI match score
-
-View when a job was posted (Just now / hours ago / days ago)
-
-🏢 Employer Features
-
-   Secure employer registration & login
-
-   Create and update employer profile
-
-   Post jobs with live GPS location
-
-   View all posted jobs
-
-   View applications per job
-
-   Accept / reject worker applications
-
-   Delete completed or unwanted jobs
-
-   Rate workers after job completion
-
-   Employer dashboard with live statistics
-
-🤖 Smart Matching System
-🔹 AI Job Recommendations
-
-   Matches jobs using:
-
-   - Worker skills
-
-   - Experience
-
-   - Job requirements
-
-   Each AI-recommended job shows:
-
-   - AI match percentage
-
-   - Explanation of why it was recommended
-
-Default sorting: Best AI match
-
-🔹 GPS-Based Job Matching
-
-   Uses worker’s live location
-
-   Finds nearby jobs using GeoJSON
-
-   Distance filters:
-
-    - 2 km
-
-    - 5 km
-
-    - 10 km
-
-Sort options:
-
-   - Distance
-
-   - Salary
-
-   - Newest jobs
-
-🛠 Tech Stack
-
-Frontend
-
- - React.js
-
- - Tailwind CSS
-
- - React Router
-
- - Hosted on Vercel
-
-Backend
-
- - Node.js
-
- - Express.js
-
- - MongoDB (Mongoose)
-
- - JWT Authentication
-
- - Hosted on Render
-
-Other Technologies
-
- - Cloudinary – image uploads
-
- - GeoJSON – location-based queries
-
- - AI / NLP logic – skill-based job matching
-
- - RESTful APIs
-
-📁 Project Structure (Simplified)
-
-ROJGAR-Boat/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   ├── components/
-│   │   ├── utils/
-│   │   └── App.js
-│   └── package.json
-│
-├── backend/
-│   ├── controllers/
-│   ├── routes/
-│   ├── models/
-│   ├── middleware/
-│   ├── server.js
-│   └── package.json
-│
-└── README.md
-
-🚀 Deployment Architecture
-
-User Browser
-     ↓
-Vercel (React Frontend)
-     ↓
-Render (Node + Express API)
-     ↓
-MongoDB Database
-
-- Frontend and backend are decoupled
-
-- Frontend communicates with backend via absolute API URLs
-
-- Fully production-ready deployment model
-
-🔐 Authentication & Security
-
- - JWT-based authentication
-
- - Role-based access (Worker / Employer)
-
- - Protected backend routes
-
- - Secure API communication
-
- - Environment variables for secrets
-
-🧪 How to Use
-
- - Open the live site
-
- - Register as Worker or Employer
-
- - Complete your profile
-
- - Employer:
-
-    - Post jobs
-
-    - Manage applications
-
- - Worker:
-
-    - View jobs
-
-    - Apply
-
-    - Explore AI & GPS recommendations
-
-📌 Future Enhancements
-
- - In-app chat between worker and employer
-
- - Push notifications
-
- - Admin dashboard
-
- - Multi-language support
-
- - Advanced AI scoring
-
- - Paid backend hosting (no sleep delay)
-
-🤝 Community Impact
-
-ROJGAR-Boat aims to:
-
- - Improve local employment accessibility
-
- - Reduce dependency on middlemen
-
- - Enable fast hiring for small businesses
-
- - Empower workers using technology
-
-📄 License
-
-This project is built for educational and community service purposes.
-
-🙌 Final Note
-
-This project demonstrates:
-
-   - Full-stack development
-
-   - Real-world deployment (Vercel + Render)
-
-   - Secure authentication
-
-   - AI & GPS-based features
-
-   - Production-ready architecture
-
-## LICENSE 
-This project is licensed under the MIT License.
+MIT. See [LICENSE](LICENSE).
